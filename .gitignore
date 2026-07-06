@@ -1,0 +1,5 @@
+app.icns
+build/
+*.swiftmodule
+*.swiftdoc
+.DS_Store

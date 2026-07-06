@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!--
+        Persona is NOT sandboxed. It needs to:
+          1. Read Chrome's Local State JSON (~/Library/Application Support/Google/Chrome/)
+          2. Spawn /Applications/Google Chrome.app/Contents/MacOS/Google Chrome with args
+        Both of these would be blocked by the App Sandbox, so we ship without it
+        and rely on Developer ID + notarization for trust instead.
+    -->
+
+    <!-- Required for hardened runtime + notarization -->
+    <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+    <false/>
+
+    <!-- We launch Chrome via Process(), so we need this -->
+    <key>com.apple.security.cs.disable-library-validation</key>
+    <false/>
+
+    <!-- We do NOT need network, camera, mic, location, contacts, calendars, photos -->
+</dict>
+</plist>
